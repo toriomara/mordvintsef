@@ -63,41 +63,41 @@ jobs:
             cd /var/www/barrister
 
             echo "📥 Updating repository..."
-          git fetch origin
-          git reset --hard origin/main
-          git clean -fd
+            git fetch origin
+            git reset --hard origin/main
+            git clean -fd
 
-          echo "📦 Installing dependencies..."
-          # export NODE_ENV=production 
+            echo "📦 Installing dependencies..."
+            # export NODE_ENV=production 
 
-          export NVM_DIR="$HOME/.nvm"
-          [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 
-          npm ci
+            npm ci
 
-          echo "🗄️ Generating Prisma client..."
-          npx prisma generate
+            echo "🗄️ Generating Prisma client..."
+            npx prisma generate
 
-          echo "🗄️ Syncing schema..."
-          npx prisma db push
+            echo "🗄️ Syncing schema..."
+            npx prisma db push
 
-          # Выполнять только если сид безопасен для повторного запуска/идемпотентен
-          # npx prisma db seed
+            # Выполнять только если сид безопасен для повторного запуска/идемпотентен
+            # npx prisma db seed
 
-          # Check if .env file exists
-          test -f .env || (echo ".env not found!" && exit 1)
+            # Check if .env file exists
+            test -f .env || (echo ".env not found!" && exit 1)
 
-          echo "🏗️ Building project..."
-          NODE_OPTIONS=--max-old-space-size=768 npm run build 
-          pm2 restart barrister --update-env
+            echo "🏗️ Building project..."
+            NODE_OPTIONS=--max-old-space-size=768 npm run build 
+            pm2 restart barrister --update-env
 
-          echo "♻️ Restarting PM2..."
-          pm2 describe barrister > /dev/null \
-            && pm2 restart barrister --update-env \
-            || pm2 start npm --name "barrister" -- start
+            echo "♻️ Restarting PM2..."
+            pm2 describe barrister > /dev/null \
+              && pm2 restart barrister --update-env \
+              || pm2 start npm --name "barrister" -- start
 
-          pm2 save
+            pm2 save
 
-          echo "✅ Deployment completed successfully! ($(date))"
+            echo "✅ Deployment completed successfully! ($(date))"
 
           EOF
