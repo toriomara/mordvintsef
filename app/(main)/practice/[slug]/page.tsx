@@ -18,11 +18,12 @@ export async function generateMetadata({
   if (!area) return {}
   const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
   return {
-    title: `${area.title} — Адвокат Мордвинцев Р.Ф.`,
-    description: area.paragraphs[0],
+    title: area.seoTitle,
+    description: area.seoDescription,
+    alternates: { canonical: `${APP_URL}/practice/${slug}` },
     openGraph: {
-      title: `${area.title} — Адвокат Мордвинцев Р.Ф.`,
-      description: area.paragraphs[0],
+      title: area.seoTitle,
+      description: area.seoDescription,
       type: 'article',
       url: `${APP_URL}/practice/${slug}`,
       images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
@@ -42,7 +43,7 @@ export default async function PracticeAreaPage({
   return (
     <>
       <PageHero
-        title={area.title}
+        title={area.seoTitle}
         subtitle={area.subtitle}
         breadcrumbs={[
           { label: 'Практика', href: '/practice' },

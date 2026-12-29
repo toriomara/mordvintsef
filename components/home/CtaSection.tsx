@@ -1,37 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function CtaSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
   return (
-    <section
-      ref={ref}
-      className="py-20 bg-primary dark:bg-muted/30 relative overflow-hidden"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+    <section className="bg-[#0E1B26] text-white py-20 md:py-24 relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.12),_transparent_60%)]" />
       <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="max-w-2xl mx-auto text-center"
-        >
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-white dark:text-foreground mb-4">
-            Нужна юридическая помощь?
-          </h2>
-          <p className="text-white/80 dark:text-muted-foreground text-lg mb-8">
-            Запишитесь на первичную консультацию. Разберём вашу ситуацию и
-            наметим стратегию.
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A96E] mb-4">
+            Конфиденциальная консультация
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.12] mb-5">
+            Разберём вашу ситуацию и наметим стратегию защиты
+          </h2>
+          <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-9 max-w-xl mx-auto">
+            Приём в офисе в центре Волгограда (ул. Коммунистическая, д. 21, оф. 46)
+            либо дистанционно по предварительной записи.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
             <Button asChild size="xl" variant="gold">
               <Link href="/contacts">
                 Записаться на консультацию
@@ -42,15 +31,15 @@ export function CtaSection() {
               asChild
               size="xl"
               variant="outline"
-              className="border-white/30 text-primary bg-popover hover:bg-white/10 hover:text-white dark:border-border dark:text-foreground dark:hover:bg-muted"
+              className="border-white/25 text-white hover:border-[#C9A96E] hover:text-[#C9A96E] hover:bg-transparent tabular-nums"
             >
-              <a href="tel:+79991234567">
+              <a href="tel:+79608670139">
                 <Phone className="mr-2 w-4 h-4" />
-                Позвонить
+                +7 (960) 867-01-39
               </a>
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

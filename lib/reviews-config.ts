@@ -14,7 +14,7 @@ export const platformReviews: PlatformReview[] = [
     name: 'Яндекс Карты',
     rating: 4.5,
     reviews: 9,
-    url: 'https://yandex.com/maps/org/advokat_mordvintsev_r_f_/149778884753/',
+    url: 'https://yandex.ru/maps/org/advokat_mordvintsev_r_f_/149778884753/',
     updatedAt: '2026-04-14',
   },
   {

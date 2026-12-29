@@ -56,6 +56,22 @@ export default async function PostPage({ params }: Props) {
 
   if (!post) notFound();
 
+  const relatedPosts = await prisma.post.findMany({
+    where: {
+      published: true,
+      id: { not: post.id },
+    },
+    orderBy: { publishedAt: "desc" },
+    take: 3,
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      excerpt: true,
+      publishedAt: true,
+    },
+  });
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -79,7 +95,7 @@ export default async function PostPage({ params }: Props) {
         title={post.title}
         breadcrumbs={[{ label: "Блог", href: "/blog" }, { label: post.title }]}
       />
-      <PostContent post={post} />
+      <PostContent post={post} relatedPosts={relatedPosts} />
     </>
   );
 }

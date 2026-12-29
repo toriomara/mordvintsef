@@ -1,81 +1,108 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Shield, Scale, Briefcase, FileText, Users, MessageSquare, ArrowRight } from 'lucide-react'
-import { Card, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-
-const iconMap: Record<string, React.ElementType> = {
-  Shield, Scale, Briefcase, FileText, Users, MessageSquare,
-}
+import { ArrowUpRight } from 'lucide-react'
 
 const services = [
-  { icon: 'Shield', title: 'Уголовные дела', desc: 'Защита на стадии следствия и в суде', href: '/services#ugolovnye-dela' },
-  { icon: 'Scale', title: 'Гражданские споры', desc: 'Взыскание долгов, недвижимость, наследство', href: '/services#grazhdanskie-spory' },
-  { icon: 'Briefcase', title: 'Арбитражные дела', desc: 'Защита бизнеса в арбитражных судах', href: '/services#arbitrazhnye-dela' },
-  { icon: 'FileText', title: 'Административные', desc: 'Обжалование постановлений и санкций', href: '/services#administrativnye-dela' },
-  { icon: 'Users', title: 'Семейное право', desc: 'Развод, алименты, раздел имущества', href: '/services#semeynoe-pravo' },
-  { icon: 'MessageSquare', title: 'Консультации', desc: 'Устные и письменные по всем вопросам', href: '/services#yuridicheskie-konsultacii' },
+  {
+    num: '01',
+    title: 'Уголовные дела',
+    desc: 'Защита на доследственной проверке, следствии, в суде первой, апелляционной и кассационной инстанций. Срочный выезд при задержании и обыске.',
+    price: 'от 50 000 ₽',
+    href: '/services#criminal',
+  },
+  {
+    num: '02',
+    title: 'Гражданские споры',
+    desc: 'Взыскание долгов, споры о собственности, возмещение ущерба, оспаривание сделок и защита прав потребителей в судах общей юрисдикции.',
+    price: 'от 30 000 ₽',
+    href: '/practice/civil',
+  },
+  {
+    num: '03',
+    title: 'Арбитражные дела и банкротство',
+    desc: 'Представление интересов бизнеса и предпринимателей в арбитражных судах, корпоративные конфликты и процедуры банкротства.',
+    price: 'от 60 000 ₽',
+    href: '/practice/arbitration',
+  },
+  {
+    num: '04',
+    title: 'Административные дела',
+    desc: 'Оспаривание штрафов, постановлений и предписаний по КоАП и КАС РФ, защита от незаконных действий органов власти и приставов.',
+    price: 'от 30 000 ₽',
+    href: '/practice/admin',
+  },
+  {
+    num: '05',
+    title: 'Семейное и наследственное право',
+    desc: 'Расторжение брака, раздел имущества, споры о детях и алиментах, восстановление срока и оспаривание завещаний.',
+    price: 'от 30 000 ₽',
+    href: '/practice/family',
+  },
+  {
+    num: '06',
+    title: 'Консультации и документы',
+    desc: 'Устные и письменные правовые заключения, адвокатские запросы, иски, жалобы, ходатайства и разработка договоров.',
+    price: 'от 3 000 ₽',
+    href: '/prices#section-1',
+  },
 ]
 
 export function ServicesPreview() {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-50px' })
+  const isInView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
-    <section ref={ref} className="py-20 bg-muted/30 dark:bg-muted/10">
+    <section ref={ref} className="py-20 md:py-28 bg-background border-b border-border">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <p className="text-primary font-medium text-sm uppercase tracking-wider mb-2">
-            Направления
-          </p>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Юридические услуги</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Оказываю полный спектр юридической помощи. Каждое дело требует индивидуального подхода.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {services.map((service, i) => {
-            const Icon = iconMap[service.icon] || Shield
-            return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <Link href={service.href}>
-                  <Card className="h-full hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
-                    <CardContent className="p-6">
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 dark:bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                        <Icon className="w-6 h-6 text-primary dark:text-primary" />
-                      </div>
-                      <h3 className="font-serif font-semibold text-lg mb-2">{service.title}</h3>
-                      <p className="text-sm text-muted-foreground">{service.desc}</p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              </motion.div>
-            )
-          })}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p className="eyebrow mb-3">Специализация</p>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground">
+              Юридическая помощь
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="text-sm font-medium text-foreground hover:text-accent inline-flex items-center gap-1.5 border-b border-foreground/30 hover:border-accent pb-1 w-fit transition-colors"
+          >
+            Все услуги и состав работ
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        <div className="text-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/services">
-              Все услуги и цены
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Link>
-          </Button>
+        <div className="border-t border-border">
+          {services.map((service, i) => (
+            <motion.div
+              key={service.num}
+              initial={{ opacity: 0, y: 14 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+            >
+              <Link
+                href={service.href}
+                className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-7 border-b border-border hover:bg-card/70 px-2 md:px-4 -mx-2 md:-mx-4 transition-colors"
+              >
+                <span className="md:col-span-1 font-serif text-sm text-accent tabular-nums">
+                  {service.num}
+                </span>
+                <h3 className="md:col-span-4 font-serif text-xl md:text-2xl font-semibold text-foreground group-hover:text-accent transition-colors">
+                  {service.title}
+                </h3>
+                <p className="md:col-span-5 text-sm text-muted-foreground leading-relaxed">
+                  {service.desc}
+                </p>
+                <div className="md:col-span-2 flex items-center justify-between md:justify-end gap-3 mt-1 md:mt-0">
+                  <span className="text-sm font-semibold tabular-nums text-foreground whitespace-nowrap">
+                    {service.price}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

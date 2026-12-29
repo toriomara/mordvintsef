@@ -3,79 +3,70 @@
 import Link from 'next/link'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ArrowUpRight } from 'lucide-react'
 import { HIGHLIGHTED_CASES, CATEGORY_LABELS } from '@/lib/cases-data'
-import { cn } from '@/lib/utils'
 
 export function CasesSection() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+  // Keep the homepage showcase balanced: 4 strongest cases in a crisp 2x2 grid
+  const featured = HIGHLIGHTED_CASES.slice(0, 4)
 
   return (
-    <section ref={ref} className="py-16 md:py-24 bg-muted/30 dark:bg-muted/10">
+    <section ref={ref} className="py-20 md:py-28 bg-background border-b border-border">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-10"
-        >
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
-            Из практики
-          </p>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground">
-              Успешные дела
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p className="eyebrow mb-3">Судебная практика</p>
+            <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground">
+              Знаковые дела
             </h2>
-            <Button asChild variant="outline" size="sm">
-              <Link href="/cases">
-                Все дела <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
-              </Link>
-            </Button>
           </div>
-        </motion.div>
+          <Link
+            href="/cases"
+            className="text-sm font-medium text-foreground hover:text-accent inline-flex items-center gap-1.5 border-b border-foreground/30 hover:border-accent pb-1 w-fit transition-colors"
+          >
+            Смотреть всю практику
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {HIGHLIGHTED_CASES.map((item, i) => (
-            <motion.div
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-border">
+          {featured.map((item, i) => (
+            <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
-              className={cn(
-                'rounded-xl border bg-card p-5 flex flex-col gap-3',
-                item.category === 'criminal'
-                  ? 'border-l-4 border-l-destructive/50'
-                  : 'border-l-4 border-l-primary/50',
-              )}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="border-r border-b border-border bg-card/50 hover:bg-card p-7 md:p-9 flex flex-col justify-between gap-6 transition-colors"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span
-                    className={cn(
-                      'text-xs font-medium uppercase tracking-wide',
-                      item.category === 'criminal' ? 'text-destructive/80' : 'text-primary',
-                    )}
-                  >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     {CATEGORY_LABELS[item.category]}
+                    {item.date ? ` · ${item.date}` : ''}
                   </span>
-                  {item.date && (
-                    <p className="text-xs text-muted-foreground mt-0.5">{item.date}</p>
-                  )}
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent border border-accent/40 px-2.5 py-1 rounded-sm">
+                    {item.outcome}
+                  </span>
                 </div>
+
+                <h3 className="font-serif text-xl md:text-2xl font-semibold text-foreground leading-snug mb-3">
+                  {item.article}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4">
+                  {item.description}
+                </p>
               </div>
 
-              <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-full w-fit">
-                <CheckCircle2 className="w-3 h-3 shrink-0" />
-                {item.outcome}
-              </span>
-
-              <p className="text-xs text-muted-foreground font-medium">{item.article}</p>
-              <p className="text-sm text-foreground/80 leading-relaxed line-clamp-4">
-                {item.description}
-              </p>
-            </motion.div>
+              <Link
+                href="/cases"
+                className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground/75 hover:text-accent inline-flex items-center gap-1.5 w-fit transition-colors"
+              >
+                Подробнее в архиве дел
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </motion.article>
           ))}
         </div>
       </div>

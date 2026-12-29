@@ -1,18 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  GraduationCap,
-  Award,
-  Briefcase,
-  Phone,
-  Mail,
-  MapPin,
-  ExternalLink,
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import { Phone, Mail, MapPin, ArrowUpRight, Camera, FileBadge } from "lucide-react";
 import { AboutIntroSection } from "@/components/about/AboutIntroSection";
 import { MissionSection } from "@/components/about/MissionSection";
 import { HowIWorkSection } from "@/components/about/HowIWorkSection";
@@ -45,15 +34,6 @@ interface AboutContentProps {
   certificates?: CertificateItem[];
 }
 
-const sectionVariant = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.15, duration: 0.5 },
-  }),
-};
-
 export function AboutContent({ about, certificates = [] }: AboutContentProps) {
   if (!about) {
     return (
@@ -84,197 +64,169 @@ export function AboutContent({ about, certificates = [] }: AboutContentProps) {
 
   return (
     <>
-      <section className="py-16">
+      <section className="py-14 md:py-20 bg-background">
         <div className="container mx-auto px-4">
-          {/* Main info */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
-            {/* Photo */}
-            <motion.div
-              custom={0}
-              initial="hidden"
-              animate="visible"
-              variants={sectionVariant}
-              className="lg:col-span-1"
-            >
-              <div className="relative w-full max-w-xs mx-auto aspect-[3/4] rounded-2xl overflow-hidden shadow-xl bg-gradient-to-br from-primary/20 to-primary/40 dark:from-muted dark:to-card flex items-center justify-center">
-                {about.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={about.photo}
-                    alt={about.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="text-8xl">👨‍⚖️</span>
-                )}
+          {/* Top editorial profile */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-border">
+            <div className="lg:col-span-4">
+              <div className="relative max-w-xs mx-auto lg:mx-0">
+                <div className="absolute -top-2.5 -left-2.5 w-16 h-16 border-t-2 border-l-2 border-accent pointer-events-none" />
+                <div className="relative aspect-[3/4] rounded-sm overflow-hidden border border-border bg-gradient-to-br from-[#0E1B26] via-[#1A2B3C] to-[#0E1B26]">
+                  {about.photo ? (
+                    <Image
+                      src={about.photo}
+                      alt={about.name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 320px"
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <>
+                      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_25%,_rgba(201,169,110,0.20),_transparent_65%)]" />
+                      <Image
+                        src="/advokat-portrait.png"
+                        alt={about.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 320px"
+                        className="object-contain object-bottom pt-5 px-2"
+                      />
+                    </>
+                  )}
+                </div>
               </div>
 
-              {/* Contact info */}
-              <Card className="mt-6">
-                <CardContent className="p-4 space-y-3">
-                  {about.phone && (
-                    <a
-                      href={`tel:${about.phone}`}
-                      className="flex items-center gap-3 text-sm hover:text-primary transition-colors"
-                    >
-                      <Phone className="w-4 h-4 text-primary shrink-0" />
-                      {about.phone}
-                    </a>
-                  )}
-                  {about.email && (
-                    <a
-                      href={`mailto:${about.email}`}
-                      className="flex items-center gap-3 text-sm hover:text-primary transition-colors"
-                    >
-                      <Mail className="w-4 h-4 text-primary shrink-0" />
-                      {about.email}
-                    </a>
-                  )}
-                  {about.address && (
-                    <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                      <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      {about.address}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
+              <div className="mt-8 pt-6 border-t border-border space-y-3 text-sm max-w-xs mx-auto lg:mx-0">
+                {about.phone && (
+                  <a
+                    href={`tel:${about.phone}`}
+                    className="flex items-center gap-3 font-medium tabular-nums hover:text-accent transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-accent shrink-0" />
+                    {about.phone}
+                  </a>
+                )}
+                {about.email && (
+                  <a
+                    href={`mailto:${about.email}`}
+                    className="flex items-center gap-3 hover:text-accent transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-accent shrink-0" />
+                    {about.email}
+                  </a>
+                )}
+                {about.address && (
+                  <div className="flex items-start gap-3 text-muted-foreground">
+                    <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                    <span>{about.address}</span>
+                  </div>
+                )}
+              </div>
+            </div>
 
-            {/* Bio */}
-            <motion.div
-              custom={1}
-              initial="hidden"
-              animate="visible"
-              variants={sectionVariant}
-              className="lg:col-span-2"
-            >
-              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-2">
+            <div className="lg:col-span-8">
+              <p className="eyebrow mb-3">Реестровый № 34/1803 · АП Волгоградской области</p>
+              <h2 className="font-serif text-3xl md:text-5xl font-bold mb-3 leading-[1.1]">
                 {about.name}
               </h2>
-              <p className="text-primary font-medium text-lg mb-6">
+              <p className="text-sm uppercase tracking-[0.14em] text-muted-foreground mb-8">
                 {about.title}
               </p>
-              <Separator className="mb-6" />
-              <p className="text-muted-foreground leading-relaxed text-base whitespace-pre-line">
+              <p className="text-foreground/85 leading-[1.85] text-base md:text-lg whitespace-pre-line max-w-3xl">
                 {about.bio}
               </p>
-            </motion.div>
+
+              {/* Placeholders for missing credentials & office photo */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10">
+                <div className="border border-border bg-card/50 p-5 flex items-start gap-3">
+                  <FileBadge className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <div className="text-xs text-muted-foreground leading-relaxed">
+                    <span className="font-semibold text-foreground block mb-1">
+                      Адвокатское удостоверение
+                    </span>
+                    <span className="text-sm text-foreground/90 tabular-nums">
+                      № 1954 от 04.06.2010 г.
+                    </span>
+                  </div>
+                </div>
+                <div className="border border-dashed border-border bg-card/50 p-5 flex items-start gap-3">
+                  <Camera className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <div className="text-xs text-muted-foreground leading-relaxed">
+                    <span className="font-semibold text-foreground block mb-1">
+                      Фото офиса
+                    </span>
+                    [ЗАГЛУШКА: добавьте 1–2 фотографии кабинета / переговорной на ул. Коммунистической, 21]
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Education */}
-          {education.length > 0 && (
-            <motion.div
-              custom={2}
-              initial="hidden"
-              animate="visible"
-              variants={sectionVariant}
-              className="mb-12"
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <GraduationCap className="w-6 h-6 text-primary" />
-                    Образование
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {education.map((item, i) => (
-                      <div key={i} className="flex gap-4">
-                        <div className="text-sm font-bold text-primary w-12 shrink-0 pt-0.5">
-                          {item.year}
-                        </div>
-                        <div>
-                          <div className="font-medium text-sm">
-                            {item.degree}
-                          </div>
-                          <div className="text-xs text-muted-foreground mt-0.5">
-                            {item.institution}
-                          </div>
-                        </div>
+          {/* Education, Certificates, Experience — Clean hairline sections */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-14">
+            {education.length > 0 && (
+              <div className="lg:col-span-6">
+                <p className="eyebrow mb-2">Академическая база</p>
+                <h3 className="font-serif text-2xl font-bold mb-6">Образование</h3>
+                <div className="border-t border-border divide-y divide-border">
+                  {education.map((item, i) => (
+                    <div key={i} className="py-4 flex gap-5">
+                      <div className="font-serif text-sm font-bold text-accent w-12 shrink-0 tabular-nums pt-0.5">
+                        {item.year}
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
-
-          {/* Certificates metadata */}
-          {certsMeta.length > 0 && (
-            <motion.div
-              custom={3}
-              initial="hidden"
-              animate="visible"
-              variants={sectionVariant}
-              className="mb-12"
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <Award className="w-6 h-6 text-primary" />
-                    Лицензии и сертификаты
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {certsMeta.map((item, i) => (
-                      <div key={i} className="flex gap-4">
-                        <div className="text-sm font-bold text-primary w-12 shrink-0 pt-0.5">
-                          {item.year}
-                        </div>
-                        <div>
-                          <div className="font-medium text-sm">
-                            {item.title}
-                          </div>
-                          <div className="text-xs text-muted-foreground mt-0.5">
-                            {item.issuer}
-                          </div>
-                        </div>
+                      <div>
+                        <div className="font-medium text-sm text-foreground">{item.degree}</div>
+                        <div className="text-xs text-muted-foreground mt-1">{item.institution}</div>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-          {/* Experience */}
-          {experience.length > 0 && (
-            <motion.div
-              custom={4}
-              initial="hidden"
-              animate="visible"
-              variants={sectionVariant}
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <Briefcase className="w-6 h-6 text-primary" />
-                    Опыт работы
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="relative pl-4 border-l-2 border-primary/30 space-y-6">
-                    {experience.map((item, i) => (
-                      <div key={i} className="relative">
-                        <div className="absolute -left-[21px] w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
-                        <div className="text-xs font-medium text-primary mb-1">
-                          {item.period}
-                        </div>
-                        <div className="font-medium text-sm">
+            {certsMeta.length > 0 && (
+              <div className="lg:col-span-6">
+                <p className="eyebrow mb-2">Квалификация</p>
+                <h3 className="font-serif text-2xl font-bold mb-6">Награды и сертификаты</h3>
+                <div className="border-t border-border divide-y divide-border">
+                  {certsMeta.map((item, i) => (
+                    <div key={i} className="py-4 flex gap-5">
+                      <div className="font-serif text-sm font-bold text-accent w-12 shrink-0 tabular-nums pt-0.5">
+                        {item.year}
+                      </div>
+                      <div>
+                        <div className="font-medium text-sm text-foreground">{item.title}</div>
+                        <div className="text-xs text-muted-foreground mt-1">{item.issuer}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {experience.length > 0 && (
+              <div className="lg:col-span-12 pt-6">
+                <p className="eyebrow mb-2">Профессиональный путь</p>
+                <h3 className="font-serif text-2xl font-bold mb-6">Опыт работы</h3>
+                <div className="border-t border-border divide-y divide-border">
+                  {experience.map((item, i) => (
+                    <div key={i} className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8">
+                      <div className="md:col-span-3 font-serif text-sm text-accent tabular-nums">
+                        {item.period}
+                      </div>
+                      <div className="md:col-span-9">
+                        <div className="font-semibold text-base text-foreground mb-1">
                           {item.position}
                         </div>
-                        <div className="text-sm text-muted-foreground mt-1">
+                        <div className="text-sm text-muted-foreground leading-relaxed">
                           {item.description}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -283,52 +235,31 @@ export function AboutContent({ about, certificates = [] }: AboutContentProps) {
       <HowIWorkSection />
 
       {/* Harant.ru profile */}
-      <section className="py-12 bg-background">
+      <section className="py-14 bg-card border-t border-b border-border">
         <div className="container mx-auto px-4">
-          <motion.div
-            custom={5}
-            initial="hidden"
-            animate="visible"
-            variants={sectionVariant}
-          >
-            <Card className="overflow-hidden border-l-4 border-l-primary">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <ExternalLink className="w-6 h-6 text-primary shrink-0" />
-                  Профиль в harant.ru
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Юридическая практика требует не только глубоких знаний закона,
-                  но и умения применять их в реальных, зачастую непростых
-                  жизненных ситуациях. На протяжении многих лет я оказываю
-                  квалифицированную правовую помощь, сочетая строгий
-                  аналитический подход с вниманием к деталям и интересам
-                  доверителей.
-                </p>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  Мой опыт охватывает широкий спектр юридических вопросов — от
-                  сложных судебных разбирательств до стратегического правового
-                  сопровождения бизнеса. Каждый случай уникален, и моя задача —
-                  найти оптимальное решение, обеспечив надёжную правовую защиту.
-                  В своей работе я придерживаюсь принципов конфиденциальности,
-                  ответственности и безупречного профессионализма.
-                </p>
-                <Button asChild variant="outline" size="lg">
-                  <a
-                    href="https://harant.ru/lawyers/volgograd/mordvinczev-roman-fedorovich/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2"
-                  >
-                    Перейти на harant.ru
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-          </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8">
+              <p className="eyebrow mb-2">Независимый профиль</p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3">
+                Профиль на Harant.ru
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
+                Подтверждённый статус адвоката, рейтинг и независимые отзывы
+                доверителей на всероссийской юридической площадке.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
+              <a
+                href="https://harant.ru/lawyers/volgograd/mordvinczev-roman-fedorovich/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-foreground hover:text-accent border border-border hover:border-accent px-6 py-3.5 rounded-sm transition-colors"
+              >
+                Перейти на Harant.ru
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

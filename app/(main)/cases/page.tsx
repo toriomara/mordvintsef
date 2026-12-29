@@ -3,7 +3,7 @@ import { PageHero } from '@/components/shared/PageHero'
 import { CasesFilter } from '@/components/cases/CasesFilter'
 
 export const metadata: Metadata = {
-  title: 'Судебная практика — Адвокат Мордвинцев Р.Ф.',
+  title: 'Судебная практика',
   description:
     'Примеры успешно завершённых дел: оправдательные приговоры, прекращение уголовного преследования, отмена административных постановлений.',
 }

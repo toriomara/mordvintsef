@@ -9,18 +9,24 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { SearchModal } from "@/components/layout/SearchModal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PRACTICE_AREAS } from "@/lib/practice-areas";
+import { GENERAL_PRACTICE_AREAS, CRIMINAL_PRACTICE_AREAS } from "@/lib/practice-areas";
 
 const navLinks = [
-  { href: "/", label: "Главная" },
   { href: "/services", label: "Услуги" },
+  { href: "/prices", label: "Стоимость" },
   { href: "/about", label: "Об\u00A0адвокате" },
-  { href: "/cases", label: "Практика" },
+  { href: "/cases", label: "Судебные дела" },
   { href: "/blog", label: "Блог" },
   { href: "/contacts", label: "Контакты" },
 ];
 
-function PracticeDropdown({ pathname }: { pathname: string }) {
+function PracticeDropdown({
+  pathname,
+  onDark,
+}: {
+  pathname: string;
+  onDark: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const isPracticeActive = pathname.startsWith("/practice");
 
@@ -31,18 +37,23 @@ function PracticeDropdown({ pathname }: { pathname: string }) {
       onMouseLeave={() => setOpen(false)}
     >
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex items-center gap-1 px-4 py-2 rounded-md text-sm font-medium transition-colors",
-          isPracticeActive
-            ? "bg-primary/10 text-primary"
-            : "text-foreground/70 hover:text-foreground hover:bg-muted",
+          "flex items-center gap-1 px-2.5 py-2 text-[12px] font-normal tracking-[0.04em] transition-colors",
+          onDark
+            ? isPracticeActive
+              ? "text-[#C9A96E]"
+              : "text-white/80 hover:text-white"
+            : isPracticeActive
+              ? "text-accent"
+              : "text-foreground/75 hover:text-foreground",
         )}
       >
-        Практика
+        Направления
         <ChevronDown
           className={cn(
-            "w-3.5 h-3.5 transition-transform",
+            "w-3.5 h-3.5 transition-transform duration-200",
             open && "rotate-180",
           )}
         />
@@ -51,39 +62,69 @@ function PracticeDropdown({ pathname }: { pathname: string }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -6 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
-            className="absolute top-full left-0 mt-1 w-56 bg-background border border-border rounded-xl shadow-lg overflow-hidden z-50"
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.14 }}
+            className="absolute top-full right-0 pt-2 z-50"
           >
-            <Link
-              href="/practice"
-              onClick={() => setOpen(false)}
-              className={cn(
-                "block px-4 py-2.5 text-sm font-semibold border-b border-border transition-colors",
-                pathname === "/practice"
-                  ? "text-primary bg-primary/5"
-                  : "text-foreground/80 hover:bg-muted",
-              )}
-            >
-              Все направления
-            </Link>
-            {PRACTICE_AREAS.map((area) => (
+            <div className="w-[500px] bg-card text-card-foreground border border-border rounded-sm shadow-2xl overflow-hidden">
               <Link
-                key={area.slug}
-                href={`/practice/${area.slug}`}
+                href="/practice"
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "block px-4 py-2 text-sm transition-colors",
-                  pathname === `/practice/${area.slug}`
-                    ? "text-primary bg-primary/5"
-                    : "text-foreground/70 hover:text-foreground hover:bg-muted",
+                  "flex items-center justify-between px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] border-b border-border transition-colors",
+                  pathname === "/practice"
+                    ? "text-accent bg-muted/40"
+                    : "text-foreground/85 hover:bg-muted/50",
                 )}
               >
-                {area.title}
+                Все направления практики
+                <span className="text-accent">→</span>
               </Link>
-            ))}
+              <div className="grid grid-cols-2 divide-x divide-border">
+                <div className="py-2.5">
+                  <div className="px-5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                    Общие направления
+                  </div>
+                  {GENERAL_PRACTICE_AREAS.map((area) => (
+                    <Link
+                      key={area.slug}
+                      href={`/practice/${area.slug}`}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "block px-5 py-1.5 text-[13px] transition-colors",
+                        pathname === `/practice/${area.slug}`
+                          ? "text-accent font-medium"
+                          : "text-foreground/75 hover:text-foreground hover:bg-muted/50",
+                      )}
+                    >
+                      {area.title}
+                    </Link>
+                  ))}
+                </div>
+                <div className="py-2.5">
+                  <div className="px-5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                    Уголовная защита
+                  </div>
+                  {CRIMINAL_PRACTICE_AREAS.map((area) => (
+                    <Link
+                      key={area.slug}
+                      href={`/practice/${area.slug}`}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "block px-5 py-1.5 text-[13px] transition-colors",
+                        pathname === `/practice/${area.slug}`
+                          ? "text-accent font-medium"
+                          : "text-foreground/75 hover:text-foreground hover:bg-muted/50",
+                      )}
+                    >
+                      {area.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -98,9 +139,14 @@ export function Header() {
   const [mobilePracticeOpen, setMobilePracticeOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
+  // On the homepage before scroll, header floats transparently over the dark Hero.
+  const isHome = pathname === "/";
+  const onDark = isHome && !isScrolled && !mobileOpen;
+
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -124,78 +170,120 @@ export function Header() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-sm border-b border-border"
-          : "bg-transparent",
+        onDark
+          ? "bg-transparent border-b border-white/10"
+          : "bg-background/95 backdrop-blur-md border-b border-border",
       )}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <img
-              src="/logo/logo.svg"
-              alt="Logo"
-              className="dark:hidden w-[130px] md:w-[150px] lg:w-[180px]"
-            />
-            <img
-              src="/logo/logo-white.svg"
-              alt="Logo"
-              className="hidden dark:block w-[130px] md:w-[150px] lg:w-[180px]"
-            />
+          <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="На главную">
+            {onDark ? (
+              <img
+                src="/logo/logo-white.svg"
+                alt="Адвокат Мордвинцев Р.Ф."
+                className="w-[165px] md:w-[195px] lg:w-[230px]"
+              />
+            ) : (
+              <>
+                <img
+                  src="/logo/logo.svg"
+                  alt="Адвокат Мордвинцев Р.Ф."
+                  className="dark:hidden w-[165px] md:w-[195px] lg:w-[230px]"
+                />
+                <img
+                  src="/logo/logo-white.svg"
+                  alt="Адвокат Мордвинцев Р.Ф."
+                  className="hidden dark:block w-[165px] md:w-[195px] lg:w-[230px]"
+                />
+              </>
+            )}
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "px-4 py-2 rounded-md text-sm font-medium transition-colors",
-                  pathname === link.href
-                    ? "bg-primary/10 text-primary"
-                    : "text-foreground/70 hover:text-foreground hover:bg-muted",
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <PracticeDropdown pathname={pathname} />
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "relative px-2.5 py-2 text-[12px] font-normal tracking-[0.04em] transition-colors",
+                    onDark
+                      ? active
+                        ? "text-[#C9A96E]"
+                        : "text-white/80 hover:text-white"
+                      : active
+                        ? "text-accent"
+                        : "text-foreground/75 hover:text-foreground",
+                  )}
+                >
+                  {link.label}
+                  {active && (
+                    <span
+                      className={cn(
+                        "absolute left-3 right-3 -bottom-[1px] h-[1px]",
+                        onDark ? "bg-[#C9A96E]" : "bg-accent",
+                      )}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+            <PracticeDropdown pathname={pathname} onDark={onDark} />
           </nav>
 
-          <div className="flex items-center gap-2">
+          {/* Actions */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden lg:flex p-2 rounded-md text-foreground/70 hover:text-foreground hover:bg-muted transition-colors"
+              className={cn(
+                "hidden lg:flex p-2 rounded-sm transition-colors",
+                onDark
+                  ? "text-white/75 hover:text-white hover:bg-white/10"
+                  : "text-foreground/70 hover:text-foreground hover:bg-muted",
+              )}
               aria-label="Поиск"
             >
               <Search className="w-4 h-4" />
             </button>
-            <span className="hidden lg:block"><ThemeToggle /></span>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="bg-transparent border-primary/30 text-primary hover:bg-primary/10 hover:text-white dark:bg-transparent dark:border-border dark:text-foreground dark:hover:bg-muted hover:text-primary/70 px-3"
+            <span
+              className={cn(
+                "hidden lg:block",
+                onDark && "[&_button]:text-white/80 [&_button:hover]:bg-white/10 [&_button:hover]:text-white",
+              )}
             >
-              <a href="tel:+79608670139">
-                <Phone className="w-4 h-4 lg:mr-2" />
-                <span className="hidden lg:inline">+7 (960) 867-01-39</span>
-              </a>
-            </Button>
+              <ThemeToggle />
+            </span>
+            <a
+              href="tel:+79608670139"
+              className={cn(
+                "inline-flex items-center gap-2 h-9 px-3 rounded-sm text-[13px] font-medium tabular-nums border transition-colors",
+                onDark
+                  ? "border-white/25 text-white hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                  : "border-border text-foreground hover:border-accent hover:text-accent",
+              )}
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">+7 (960) 867-01-39</span>
+            </a>
 
             {/* Mobile menu button */}
             <button
-              className="lg:hidden p-2 rounded-md hover:bg-muted transition-colors"
-              onClick={() => setMobileOpen(!mobileOpen)}
+              type="button"
+              className={cn(
+                "lg:hidden p-2 rounded-sm transition-colors",
+                onDark
+                  ? "text-white hover:bg-white/10"
+                  : "text-foreground hover:bg-muted",
+              )}
+              onClick={() => setMobileOpen((v) => !v)}
               aria-label="Меню"
             >
-              {mobileOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -211,14 +299,17 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden bg-background border-b border-border overflow-hidden"
+            className="lg:hidden bg-background border-b border-border overflow-hidden max-h-[85vh] overflow-y-auto"
           >
-            <nav className="container mx-auto px-4 py-4 flex flex-col gap-1">
-              {/* Search + Theme row */}
-              <div className="flex items-center gap-2 pb-3 mb-1 border-b border-border">
+            <nav className="container mx-auto px-4 py-4 flex flex-col">
+              <div className="flex items-center gap-2 pb-3 mb-2 border-b border-border">
                 <button
-                  onClick={() => { setMobileOpen(false); setSearchOpen(true); }}
-                  className="flex items-center gap-2 flex-1 px-4 py-2.5 rounded-md text-sm font-medium text-foreground/70 hover:text-foreground hover:bg-muted transition-colors"
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  className="flex items-center gap-2 flex-1 px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Search className="w-4 h-4" />
                   Поиск по сайту
@@ -231,32 +322,25 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "px-4 py-3 rounded-md text-sm font-medium transition-colors",
-                    pathname === link.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground/70 hover:text-foreground hover:bg-muted",
+                    "px-3 py-3 text-sm font-medium border-b border-border/60 transition-colors",
+                    pathname === link.href ? "text-accent" : "text-foreground/85 hover:text-foreground",
                   )}
                 >
                   {link.label}
                 </Link>
               ))}
 
-              {/* Practice accordion */}
               <button
+                type="button"
                 onClick={() => setMobilePracticeOpen((v) => !v)}
                 className={cn(
-                  "flex items-center justify-between px-4 py-3 rounded-md text-sm font-medium transition-colors text-left",
-                  pathname.startsWith("/practice")
-                    ? "bg-primary/10 text-primary"
-                    : "text-foreground/70 hover:text-foreground hover:bg-muted",
+                  "flex items-center justify-between px-3 py-3 text-sm font-medium border-b border-border/60 text-left transition-colors",
+                  pathname.startsWith("/practice") ? "text-accent" : "text-foreground/85",
                 )}
               >
-                Практика
+                Направления
                 <ChevronDown
-                  className={cn(
-                    "w-4 h-4 transition-transform",
-                    mobilePracticeOpen && "rotate-180",
-                  )}
+                  className={cn("w-4 h-4 transition-transform", mobilePracticeOpen && "rotate-180")}
                 />
               </button>
               <AnimatePresence>
@@ -266,29 +350,34 @@ export function Header() {
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.15 }}
-                    className="overflow-hidden pl-4"
+                    className="overflow-hidden pl-4 border-b border-border/60 pb-2"
                   >
                     <Link
                       href="/practice"
-                      className={cn(
-                        "block px-4 py-2 rounded-md text-sm font-semibold transition-colors",
-                        pathname === "/practice"
-                          ? "text-primary"
-                          : "text-foreground/60 hover:text-foreground hover:bg-muted",
-                      )}
+                      className="block px-3 py-2 text-xs font-semibold uppercase tracking-wider text-accent"
                     >
-                      Все направления
+                      Все направления →
                     </Link>
-                    {PRACTICE_AREAS.map((area) => (
+                    <div className="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                      Общие направления
+                    </div>
+                    {GENERAL_PRACTICE_AREAS.map((area) => (
                       <Link
                         key={area.slug}
                         href={`/practice/${area.slug}`}
-                        className={cn(
-                          "block px-4 py-2 rounded-md text-sm transition-colors",
-                          pathname === `/practice/${area.slug}`
-                            ? "text-primary"
-                            : "text-foreground/60 hover:text-foreground hover:bg-muted",
-                        )}
+                        className="block px-3 py-1.5 text-sm text-foreground/75 hover:text-foreground"
+                      >
+                        {area.title}
+                      </Link>
+                    ))}
+                    <div className="px-3 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                      Уголовная защита
+                    </div>
+                    {CRIMINAL_PRACTICE_AREAS.map((area) => (
+                      <Link
+                        key={area.slug}
+                        href={`/practice/${area.slug}`}
+                        className="block px-3 py-1.5 text-sm text-foreground/75 hover:text-foreground"
                       >
                         {area.title}
                       </Link>
@@ -297,7 +386,7 @@ export function Header() {
                 )}
               </AnimatePresence>
 
-              <Button asChild className="mt-2">
+              <Button asChild variant="gold" size="lg" className="mt-4 w-full">
                 <Link href="/contacts">Записаться на консультацию</Link>
               </Button>
             </nav>
