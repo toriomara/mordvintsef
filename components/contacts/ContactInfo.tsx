@@ -135,7 +135,7 @@ export function ContactInfo() {
           Как пройти
         </span>
         <span className="text-sm text-foreground/90">
-          Парадный вход в бизнес-центр, лифт справа от рецепшена, 5 этаж.
+          Парадный вход в БЦ «ВГГС», лифт слева от рецепшена, 5 этаж, кабинет № 46
         </span>
       </div>
     </div>

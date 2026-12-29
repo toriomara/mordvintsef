@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/shared/PageHero";
 import { ContactForm } from "@/components/contacts/ContactForm";
 import { ContactInfo } from "@/components/contacts/ContactInfo";
+import { OfficeGallery } from "@/components/shared/OfficeGallery";
 
 export const metadata: Metadata = {
   title: "Контакты — Записаться на консультацию",
@@ -25,6 +26,8 @@ export default function ContactsPage() {
           </div>
         </div>
       </section>
+
+      <OfficeGallery compact />
 
       <section className="pb-16">
         <div className="container mx-auto px-4">

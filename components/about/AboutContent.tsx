@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Phone, Mail, MapPin, ArrowUpRight, Camera, FileBadge } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowUpRight, Building2, FileBadge } from "lucide-react";
+import { OfficeGallery } from "@/components/shared/OfficeGallery";
 import { AboutIntroSection } from "@/components/about/AboutIntroSection";
 import { MissionSection } from "@/components/about/MissionSection";
 import { HowIWorkSection } from "@/components/about/HowIWorkSection";
@@ -148,13 +149,15 @@ export function AboutContent({ about, certificates = [] }: AboutContentProps) {
                     </span>
                   </div>
                 </div>
-                <div className="border border-dashed border-border bg-card/50 p-5 flex items-start gap-3">
-                  <Camera className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <div className="border border-border bg-card/50 p-5 flex items-start gap-3">
+                  <Building2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                   <div className="text-xs text-muted-foreground leading-relaxed">
                     <span className="font-semibold text-foreground block mb-1">
-                      Фото офиса
+                      Коллегия адвокатов
                     </span>
-                    [ЗАГЛУШКА: добавьте 1–2 фотографии кабинета / переговорной на ул. Коммунистической, 21]
+                    <span className="text-sm text-foreground/90">
+                      Волгоградская межрайонная коллегия адвокатов, Филиал № 10 · БЦ «ВГГС», оф. 46
+                    </span>
                   </div>
                 </div>
               </div>
@@ -263,6 +266,7 @@ export function AboutContent({ about, certificates = [] }: AboutContentProps) {
         </div>
       </section>
 
+      <OfficeGallery />
       <CertificatesSlider certificates={certificates} />
       <ReviewsSlider />
     </>
